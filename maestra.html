@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %}{% endblock %} - CRUD Juegos</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.0/css/bulma.min.css">
+</head>
+<body>
+    <nav class="navbar is-warning" role="navigation">
+        <div class="navbar-brand">
+            <a class="navbar-item" href="{{ url_for('juegos') }}">🎮 CRUD Juegos</a>
+        </div>
+        <div class="navbar-end">
+            {% if current_user.is_authenticated %}
+                <div class="navbar-item">Hola, {{ current_user.username }}</div>
+                <a class="navbar-item" href="{{ url_for('auth.logout') }}">Cerrar sesión</a>
+            {% else %}
+                <a class="navbar-item" href="{{ url_for('auth.login') }}">Ingresar</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <section class="section">
+        <div class="container">
+            {% block contenido %}{% endblock %}
+        </div>
+    </section>
+</body>
+</html>

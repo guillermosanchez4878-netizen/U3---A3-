@@ -1,0 +1,27 @@
+{% extends "maestra.html" %}
+
+{% block titulo %} Registro {% endblock %}
+
+{% block contenido %}
+<h3 class="is-size-3">Registro de Usuario</h3>
+<div class="column is-one-third">
+    <form method="POST" action="{{ url_for('auth.register') }}">
+        {{ form.hidden_tag() }}
+        <div class="field">
+            <label class="label">{{ form.username.label }}</label>
+            <div class="control">
+                {{ form.username(class='input') }}
+            </div>
+        </div>
+        <div class="field">
+            <label class="label">{{ form.password.label }}</label>
+            <div class="control">
+                {{ form.password(class='input') }}
+            </div>
+        </div>
+        <div class="field">
+            {{ form.submit(class='button is-success') }}
+        </div>
+    </form>
+</div>
+{% endblock %}
